@@ -4,7 +4,7 @@ while(app_running == True):
     a = input("Перше число (або x): ")
     b = input("Друге число (або x): ")
     result = input("Результат: ")
-    operation = input("Який знак стоїть між двома числами(доступними знаками є +, - та *): ")
+    operation = input("Який знак стоїть між двома числами(+, -, *, /): ")
 
     # зменшуємо всі змінні
     a = a.strip().lower()
@@ -17,8 +17,8 @@ while(app_running == True):
     # перевірка правильності вводу даних
     x_count = (a == "x") + (b == "x") # має вийти 1, бо true + false = 1
 
-    if operation != "+" and operation != "-" and operation != "*":
-        print("Можна вводити лише +, - або *!")
+    if operation not in ("+", "-", "*", "/"):
+        print("Можна вводити лише +, -, * або /!")
     
     elif x_count != 1:
         print("Потрібно ввести один X!")
@@ -70,6 +70,21 @@ while(app_running == True):
                 # якщо b == x
                 elif b == "x":
                     x = result / a
+
+            elif operation == "/":
+                if a == "x":
+                    if b == 0:
+                        print("Ділення на нуль неможливе.")
+                    else:
+                        x = result * b
+
+                elif b == "x":
+                    if a == 0 and result == 0:
+                        print("X може бути будь-яким числом(крім нуля).") 
+                    elif a == 0 or result == 0:
+                        print("Рівняння не має розв'язків.")
+                    else:
+                        x = a / result
 
             # виводимо результат
             if x is not None:
