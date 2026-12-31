@@ -4,7 +4,7 @@ while(app_running == True):
     a = input("Перше число (або x): ")
     b = input("Друге число (або x): ")
     result = input("Результат: ")
-    operation = input("Який знак стоїть між двома числами(доступними знаками є + та -): ")
+    operation = input("Який знак стоїть між двома числами(доступними знаками є +, - та *): ")
 
     # зменшуємо всі змінні
     a = a.strip().lower()
@@ -12,11 +12,13 @@ while(app_running == True):
     result = result.strip().lower()
     operation = operation.strip().lower()
 
+    x = None
+
     # перевірка правильності вводу даних
     x_count = (a == "x") + (b == "x") # має вийти 1, бо true + false = 1
 
-    if operation != "+" and operation != "-":
-        print("Можна вводити лише + або -!")
+    if operation != "+" and operation != "-" and operation != "*":
+        print("Можна вводити лише +, - або *!")
     
     elif x_count != 1:
         print("Потрібно ввести один X!")
@@ -32,9 +34,7 @@ while(app_running == True):
         else:
             print(f"Дані введено правильно. \nВи ввели: {a} {operation} {b} = {result}")
 
-            # перевіряємо умови для визначення "X"
-
-            # якщо operation == "+"
+            # додавання
             if operation == "+":
                 # якщо a == x
                 if a == "x":
@@ -44,7 +44,7 @@ while(app_running == True):
                 elif b == "x":
                     x = result - a
 
-            # якщо operation == "-"
+            # віднімання
             elif operation == "-":
                 # якщо a == x
                 if a == "x":
@@ -54,8 +54,26 @@ while(app_running == True):
                 elif b == "x":
                     x = a - result
 
+            # множення
+            elif operation == "*":
+                #перевірка на нуль
+                if (a == "x" and b == 0) or (b == "x" and a == 0):
+                    if result == 0:
+                        print("X може бути будь-яким числом, бо будь-яке число помножене на 0 дає 0.")
+                    else:
+                        print("Рівняння не має розв'язків.")
+                    
+                # якщо a == x
+                elif a == "x":
+                    x = result / b
+                
+                # якщо b == x
+                elif b == "x":
+                    x = result / a
+
             # виводимо результат
-            print(f"X = {x}")
+            if x is not None:
+                print(f"X = {x}")
     continue_app = input("Продовжити? (y/n): ").strip().lower()
     if continue_app == "n":
         app_running = False
