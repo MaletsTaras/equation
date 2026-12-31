@@ -12,12 +12,13 @@ while(app_running == True):
     result = result.strip().lower()
     operation = operation.strip().lower()
 
-    if operation != "+" and operation != "-":
-        print("Можна вводити лише + або -!")
-
     # перевірка правильності вводу даних
     x_count = (a == "x") + (b == "x") # має вийти 1, бо true + false = 1
-    if x_count != 1:
+
+    if operation != "+" and operation != "-":
+        print("Можна вводити лише + або -!")
+    
+    elif x_count != 1:
         print("Потрібно ввести один X!")
     else:
         try:
@@ -36,26 +37,22 @@ while(app_running == True):
             # якщо operation == "+"
             if operation == "+":
                 # якщо a == x
-                if a == "x" and b != "x":
-                    x = result - float(b)
+                if a == "x":
+                    x = result - b
                 
                 # якщо b == x
-                elif b == "x" and a != "x":
-                    x = result - float(a)
+                elif b == "x":
+                    x = result - a
 
             # якщо operation == "-"
             elif operation == "-":
                 # якщо a == x
-                if a == "x" and b != "x":
-                    x = result + float(b)
+                if a == "x":
+                    x = result + b
                 
                 # якщо b == x
-                elif b == "x" and a != "x":
-                    x = float(a) - result
-            
-            # якщо помилка
-            else:
-                print("Не можна вводити два числа X, або ви не ввели X, або не ввели знак між числами!")
+                elif b == "x":
+                    x = a - result
 
             # виводимо результат
             print(f"X = {x}")
