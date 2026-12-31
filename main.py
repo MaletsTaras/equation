@@ -12,6 +12,9 @@ while(app_running == True):
     result = result.strip().lower()
     operation = operation.strip().lower()
 
+    if operation != "+" and operation != "-":
+        print("Можна вводити лише + або -!")
+
     # перевірка правильності вводу даних
     x_count = (a == "x") + (b == "x") # має вийти 1, бо true + false = 1
     if x_count != 1:
