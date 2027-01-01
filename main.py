@@ -1,5 +1,5 @@
 app_running = True
-while(app_running == True):
+while app_running:
     # запитуємо доданки та суму
     a = input("Перше число (або x): ")
     b = input("Друге число (або x): ")
