@@ -12,7 +12,10 @@ while(app_running == True):
     result = result.strip().lower()
     operation = operation.strip().lower()
 
+    # оголошення потрібних змінних
     x = None
+    a_display = a
+    b_display = b
 
     # перевірка правильності вводу даних
     x_count = (a == "x") + (b == "x") # має вийти 1, бо true + false = 1
@@ -26,13 +29,15 @@ while(app_running == True):
         try:
             if a != "x":
                 a = float(a)
+                a_display = f"{a:g}" # форматування числа без зайвих нулів після коми
             if b != "x":
                 b = float(b)
+                b_display = f"{b:g}" # форматування числа без зайвих нулів після коми
             result = float(result)
         except ValueError:
             print("Можна вводити лише числа або X!")
         else:
-            print(f"Дані введено правильно. \nВи ввели: {a} {operation} {b} = {result}")
+            print(f"Дані введено правильно. \nВи ввели: {a_display} {operation} {b_display} = {result:g}")
 
             # додавання
             if operation == "+":
@@ -71,13 +76,16 @@ while(app_running == True):
                 elif b == "x":
                     x = result / a
 
+            # ділення
             elif operation == "/":
+                # якщо a == x
                 if a == "x":
                     if b == 0:
                         print("Ділення на нуль неможливе.")
                     else:
                         x = result * b
 
+                # якщо b == x
                 elif b == "x":
                     if a == 0 and result == 0:
                         print("X може бути будь-яким числом(крім нуля).") 
@@ -88,7 +96,12 @@ while(app_running == True):
 
             # виводимо результат
             if x is not None:
-                print(f"X = {x}")
-    continue_app = input("Продовжити? (y/n): ").strip().lower()
-    if continue_app == "n":
-        app_running = False
+                print(f"X = {x:g}")
+    while app_running:
+        continue_app = input("Продовжити? (y/n): ").strip().lower()
+        if continue_app == "n":
+            app_running = False
+        elif continue_app == "y":
+            break
+        else:
+            print("Будь ласка, введіть 'y' або 'n'.")
