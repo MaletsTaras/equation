@@ -1,4 +1,5 @@
-# функції на майбутнє
+import math 
+# функції для solve_equation
 def solve_add(a, b, result):
     # якщо a == x
     if a == "x":
@@ -63,6 +64,7 @@ def solve_equation(a, b, result, operation):
     else:
         return None, "Невідома операція."
 
+# функція валідатор
 def validate_input(a, b, result, operation):
     # перевірка правильності вводу даних
     x_count = (a == "x") + (b == "x") # має вийти 1, бо true + false = 1
@@ -83,46 +85,60 @@ def validate_input(a, b, result, operation):
             result = float(result)
         except ValueError:
             return None, None, None, "Операнди мають бути числами або X, а результат — числом."
+    # перевірка на скінченність чисел
+    if not all(math.isfinite(value) for value in (a, b, result) if value != "x"): 
+        return None, None, None, "Числа повинні бути скінченними!"
     return a, b, result, None
 
-app_running = True
-while app_running:
-    # запитуємо доданки та суму
+def read_input():
+    # запитуємо дані
     a = input("Перше число (або x): ")
     b = input("Друге число (або x): ")
     result = input("Результат: ")
     operation = input("Який знак стоїть між двома числами(+, -, *, /): ")
 
-    # зменшуємо всі змінні
+    # нормалізація вводу
     a = a.strip().lower()
     b = b.strip().lower()
     result = result.strip().lower()
     operation = operation.strip().lower()
 
-    a, b, result, error = validate_input(a, b, result, operation)
+    return a, b, result, operation
 
-    if error is not None:
-        print(error)
-    else:
-        a_display = a if a == "x" else f"{a:g}" # форматування числа без зайвих нулів після коми
-        b_display = b if b == "x" else f"{b:g}" # форматування числа без зайвих нулів після коми
-
-        print(f"Дані введено правильно. \nВи ввели: {a_display} {operation} {b_display} = {result:g}")
-
-        # запис результату
-        x, message = solve_equation(a, b, result, operation)
-
-        # виводимо результат
-        if x is not None:
-            print(f"X = {x:g}")
-        elif message is not None:
-            print(message)
-
-    while app_running:
-        continue_app = input("Продовжити? (y/n): ").strip().lower()
-        if continue_app == "n":
-            app_running = False
-        elif continue_app == "y":
-            break
-        else:
+def ask_continue():
+    while True:
+        answer = input("Продовжити? (y/n): ").strip().lower()
+        if answer == "y":
+            return True
+        elif answer == "n":
+            return False
+        else: 
             print("Будь ласка, введіть 'y' або 'n'.")
+def main():
+    app_running = True
+    while app_running:
+        a, b, result, operation = read_input()
+
+        a, b, result, error = validate_input(a, b, result, operation)
+
+        if error is not None:
+            print(error)
+        else:
+            a_display = a if a == "x" else f"{a:.15g}" # форматування числа без зайвих нулів після коми
+            b_display = b if b == "x" else f"{b:.15g}" # форматування числа без зайвих нулів після коми
+
+            print(f"Дані введено правильно. \nВи ввели: {a_display} {operation} {b_display} = {result:.15g}")
+
+            # запис результату
+            x, message = solve_equation(a, b, result, operation)
+
+            # виводимо результат
+            if x is not None:
+                print(f"X = {x:.15g}")
+            elif message is not None:
+                print(message)
+
+        app_running = ask_continue()
+
+if __name__ == "__main__":
+    main()
