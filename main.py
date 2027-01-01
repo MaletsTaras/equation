@@ -1,3 +1,52 @@
+# функції на майбутнє
+def solve_add(a, b, result):
+    # якщо a == x
+    if a == "x":
+        return result - b, None             
+    # якщо b == x
+    elif b == "x":
+        return result - a, None
+
+def solve_subtract(a, b, result):
+    # якщо a == x
+    if a == "x":
+        return result + b, None
+    # якщо b == x
+    elif b == "x":
+        return a - result, None
+
+def solve_multiply(a, b, result):
+    #перевірка на нуль
+    if (a == "x" and b == 0) or (b == "x" and a == 0):
+        if result == 0:
+            return None, "X може бути будь-яким числом, бо будь-яке число помножене на 0 дає 0."
+        else:
+            return None, "Рівняння не має розв'язків."
+
+    # якщо a == x
+    elif a == "x":
+        return result / b, None
+    # якщо b == x
+    elif b == "x":
+        return result / a, None
+
+def solve_division(a, b, result):
+    # якщо a == x
+    if a == "x":
+        if b == 0:
+            return None, "Ділення на нуль неможливе."
+        else:
+            return result * b, None
+    
+    # якщо b == x
+    elif b == "x":
+        if a == 0 and result == 0:
+            return None, "X може бути будь-яким числом(крім нуля)."
+        elif a == 0 or result == 0:
+            return None, "Рівняння не має розв'язків."
+        else:
+            return a / result, None
+
 app_running = True
 while app_running:
     # запитуємо доданки та суму
@@ -14,6 +63,7 @@ while app_running:
 
     # оголошення потрібних змінних
     x = None
+    message = None
     a_display = a
     b_display = b
 
@@ -41,62 +91,25 @@ while app_running:
 
             # додавання
             if operation == "+":
-                # якщо a == x
-                if a == "x":
-                    x = result - b
-                
-                # якщо b == x
-                elif b == "x":
-                    x = result - a
+                x, message = solve_add(a, b, result)
 
             # віднімання
             elif operation == "-":
-                # якщо a == x
-                if a == "x":
-                    x = result + b
-                
-                # якщо b == x
-                elif b == "x":
-                    x = a - result
+                x, message = solve_subtract(a, b, result)
 
             # множення
             elif operation == "*":
-                #перевірка на нуль
-                if (a == "x" and b == 0) or (b == "x" and a == 0):
-                    if result == 0:
-                        print("X може бути будь-яким числом, бо будь-яке число помножене на 0 дає 0.")
-                    else:
-                        print("Рівняння не має розв'язків.")
-                    
-                # якщо a == x
-                elif a == "x":
-                    x = result / b
-                
-                # якщо b == x
-                elif b == "x":
-                    x = result / a
+                x, message = solve_multiply(a, b, result)
 
             # ділення
             elif operation == "/":
-                # якщо a == x
-                if a == "x":
-                    if b == 0:
-                        print("Ділення на нуль неможливе.")
-                    else:
-                        x = result * b
-
-                # якщо b == x
-                elif b == "x":
-                    if a == 0 and result == 0:
-                        print("X може бути будь-яким числом(крім нуля).") 
-                    elif a == 0 or result == 0:
-                        print("Рівняння не має розв'язків.")
-                    else:
-                        x = a / result
+                x, message = solve_division(a, b, result)
 
             # виводимо результат
             if x is not None:
                 print(f"X = {x:g}")
+            elif message is not None:
+                print(message)
     while app_running:
         continue_app = input("Продовжити? (y/n): ").strip().lower()
         if continue_app == "n":
