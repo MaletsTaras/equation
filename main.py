@@ -47,6 +47,44 @@ def solve_division(a, b, result):
         else:
             return a / result, None
 
+# головна функція розв'язання рівняння
+def solve_equation(a, b, result, operation):
+    if operation == "+":
+        return solve_add(a, b, result)
+
+    elif operation == "-":
+        return solve_subtract(a, b, result)
+
+    elif operation == "*":
+        return solve_multiply(a, b, result)
+
+    elif operation == "/":
+        return solve_division(a, b, result)
+    else:
+        return None, "Невідома операція."
+
+def validate_input(a, b, result, operation):
+    # перевірка правильності вводу даних
+    x_count = (a == "x") + (b == "x") # має вийти 1, бо true + false = 1
+
+    if operation not in ("+", "-", "*", "/"):
+        return None, None, None, "Можна вводити лише +, -, * або /!"
+    
+    elif x_count != 1:
+        return None, None, None, "Потрібно ввести один X!"
+    else:
+        try:
+            if a != "x":
+                a = float(a)
+                
+            if b != "x":
+                b = float(b)
+                
+            result = float(result)
+        except ValueError:
+            return None, None, None, "Операнди мають бути числами або X, а результат — числом."
+    return a, b, result, None
+
 app_running = True
 while app_running:
     # запитуємо доданки та суму
@@ -61,55 +99,25 @@ while app_running:
     result = result.strip().lower()
     operation = operation.strip().lower()
 
-    # оголошення потрібних змінних
-    x = None
-    message = None
-    a_display = a
-    b_display = b
+    a, b, result, error = validate_input(a, b, result, operation)
 
-    # перевірка правильності вводу даних
-    x_count = (a == "x") + (b == "x") # має вийти 1, бо true + false = 1
-
-    if operation not in ("+", "-", "*", "/"):
-        print("Можна вводити лише +, -, * або /!")
-    
-    elif x_count != 1:
-        print("Потрібно ввести один X!")
+    if error is not None:
+        print(error)
     else:
-        try:
-            if a != "x":
-                a = float(a)
-                a_display = f"{a:g}" # форматування числа без зайвих нулів після коми
-            if b != "x":
-                b = float(b)
-                b_display = f"{b:g}" # форматування числа без зайвих нулів після коми
-            result = float(result)
-        except ValueError:
-            print("Можна вводити лише числа або X!")
-        else:
-            print(f"Дані введено правильно. \nВи ввели: {a_display} {operation} {b_display} = {result:g}")
+        a_display = a if a == "x" else f"{a:g}" # форматування числа без зайвих нулів після коми
+        b_display = b if b == "x" else f"{b:g}" # форматування числа без зайвих нулів після коми
 
-            # додавання
-            if operation == "+":
-                x, message = solve_add(a, b, result)
+        print(f"Дані введено правильно. \nВи ввели: {a_display} {operation} {b_display} = {result:g}")
 
-            # віднімання
-            elif operation == "-":
-                x, message = solve_subtract(a, b, result)
+        # запис результату
+        x, message = solve_equation(a, b, result, operation)
 
-            # множення
-            elif operation == "*":
-                x, message = solve_multiply(a, b, result)
+        # виводимо результат
+        if x is not None:
+            print(f"X = {x:g}")
+        elif message is not None:
+            print(message)
 
-            # ділення
-            elif operation == "/":
-                x, message = solve_division(a, b, result)
-
-            # виводимо результат
-            if x is not None:
-                print(f"X = {x:g}")
-            elif message is not None:
-                print(message)
     while app_running:
         continue_app = input("Продовжити? (y/n): ").strip().lower()
         if continue_app == "n":
