@@ -11,9 +11,9 @@ def read_input():
     operation = input("Який знак стоїть між двома числами(+, -, *, /): ")
 
     # нормалізація вводу
-    a = a.strip().lower()
-    b = b.strip().lower()
-    result = result.strip().lower()
+    a = a.strip().lower().replace(",", ".")
+    b = b.strip().lower().replace(",", ".")
+    result = result.strip().lower().replace(",", ".")
     operation = operation.strip().lower()
 
     return a, b, result, operation
